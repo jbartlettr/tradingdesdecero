@@ -1,0 +1,117 @@
+{
+  "timezone": "America/Guatemala",
+  "timeframe": "1h",
+  "history_period": "60d",
+  "ema_fast": 30,
+  "ema_mid": 50,
+  "ema_slow": 100,
+  "atr_period": 14,
+  "adx_period": 14,
+  "ema_slow_slope_lookback": 10,
+  "max_ema100_crosses_last_20": 1,
+  "pullback_lookback_bars": 4,
+  "trigger_mode": "rejection_or_engulfing",
+  "sl_atr_multiplier": 0.5,
+  "max_sl_atr_distance": 3.0,
+  "breakeven_trigger_r": 1.0,
+  "breakeven_buffer_atr": 0.05,
+  "trailing_atr_multiplier": 0.5,
+  "risk": {
+    "default_risk_pct": 1.0,
+    "reduced_risk_pct": 0.5,
+    "max_total_open_risk_pct": 2.0,
+    "max_usd_mirror_block_risk_pct": 1.0,
+    "max_daily_loss_pct": 2.0,
+    "max_consecutive_losses": 3,
+    "max_notional_pct_per_trade": 25.0
+  },
+  "rollover_blackout_local": {
+    "start": "15:30",
+    "end": "17:30"
+  },
+  "news_blackout_utc": [],
+  "alpaca_execution": {
+    "require_us_market_open": true,
+    "allow_shorting": true,
+    "use_fractional_shares": false
+  },
+  "pairs": {
+    "EUR/USD": {
+      "enabled": true,
+      "signal_symbol": "EURUSD=X",
+      "min_adx": 20.0,
+      "sessions_local": [
+        ["02:00", "10:30"]
+      ],
+      "partial_tp_r": 1.5,
+      "partial_tp_pct": 0.5,
+      "fixed_full_tp_r": null,
+      "correlation_block": "usd_mirror",
+      "shares_eur": true,
+      "execution": {
+        "mode": "alpaca_etf",
+        "alpaca_symbol": "FXE",
+        "invert_side": false,
+        "notes": "FXE replica EUR/USD en bolsa de EE. UU. (misma dirección)."
+      }
+    },
+    "USD/CHF": {
+      "enabled": true,
+      "signal_symbol": "USDCHF=X",
+      "min_adx": 20.0,
+      "sessions_local": [
+        ["02:00", "10:30"]
+      ],
+      "partial_tp_r": 1.5,
+      "partial_tp_pct": 0.5,
+      "fixed_full_tp_r": null,
+      "correlation_block": "usd_mirror",
+      "shares_eur": false,
+      "execution": {
+        "mode": "alpaca_etf",
+        "alpaca_symbol": "FXF",
+        "invert_side": true,
+        "notes": "FXF replica CHF/USD (inverso a USD/CHF); el bot invierte buy/sell automáticamente."
+      }
+    },
+    "EUR/GBP": {
+      "enabled": true,
+      "signal_symbol": "EURGBP=X",
+      "min_adx": 25.0,
+      "sessions_local": [
+        ["02:00", "09:00"]
+      ],
+      "partial_tp_r": 1.5,
+      "partial_tp_pct": 0.6,
+      "fixed_full_tp_r": 2.0,
+      "correlation_block": "eur_cross",
+      "shares_eur": true,
+      "execution": {
+        "mode": "signal_only",
+        "alpaca_symbol": null,
+        "invert_side": false,
+        "notes": "Alpaca no ofrece Forex spot ni un ETF único 1:1 para EUR/GBP. Se registra señal completa y tamaño de posición en log/diario."
+      }
+    },
+    "AUD/JPY": {
+      "enabled": true,
+      "signal_symbol": "AUDJPY=X",
+      "min_adx": 20.0,
+      "sessions_local": [
+        ["06:00", "10:00"],
+        ["18:00", "22:00"]
+      ],
+      "partial_tp_r": null,
+      "partial_tp_pct": 0.0,
+      "fixed_full_tp_r": null,
+      "correlation_block": "asia_risk",
+      "shares_eur": false,
+      "execution": {
+        "mode": "signal_only",
+        "alpaca_symbol": null,
+        "invert_side": false,
+        "notes": "Alpaca no ofrece Forex spot ni un ETF único 1:1 para AUD/JPY. Si deseas operar solo exposición AUD en Alpaca, cambia mode a 'alpaca_etf' con alpaca_symbol 'FXA'."
+      }
+    }
+  }
+}
